@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>🔌 Kalkuladór Karga Elétrica Timor-Leste</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- FONT -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo-container">
+        <div class="logo">
+          <div class="house">
+            <div class="roof"></div>
+            <div class="house-body">
+              <div class="lightning"></div>
+            </div>
+          </div>
+
+          <div class="logo-text">
+            <h1>🔌 Kalkuladór Karga Elétrica</h1>
+            <p>🇹🇱 TIMOR-LESTE</p>
+            <small>PUIL 2011 • IEC 60364 • EDTL 220V / 50Hz</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="container">
+      <!-- PARAMETRU -->
+      <div class="control-card">
+        <h3>⚙️ Parametru Sistema</h3>
+
+        <div class="control-grid">
+          <div class="control-item">
+            <label>Tensaun</label>
+            <select id="tensaoSelect">
+              <option value="220">220V</option>
+              <option value="230">230V</option>
+              <option value="240">240V</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label>Frequência</label>
+            <span>50Hz</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTA APARELHU (SUDAH CONNECT DATABASE JS) -->
+      <div class="database-card">
+        <div class="section-header">
+          <h2>📦 Lista Aparelhu</h2>
+          <p>Klik aparelhu hodi aumenta ba tabela</p>
+        </div>
+
+        <div class="search-group">
+          <input
+            type="text"
+            id="searchEquip"
+            placeholder="🔍 Buka aparelhu..."
+          />
+
+          <select id="categoriaFilter">
+            <option value="">Hotu Kategoria</option>
+            <option value="AC">AC</option>
+            <option value="LIGHTING">Lampu</option>
+            <option value="TUG">Tomada</option>
+            <option value="OUTROS">Outros</option>
+          </select>
+        </div>
+
+        <!-- INI YANG AKAN DIISI JS -->
+        <div id="equipList" class="equip-list-container"></div>
+      </div>
+
+      <!-- MANUAL INPUT -->
+      <div class="database-card">
+        <div class="section-header">
+          <h2>➕ Hatama Manual</h2>
+          <p>Hatama aparelhu foun</p>
+        </div>
+
+        <div class="manual-grid">
+          <input type="text" id="manualName" placeholder="Naran aparelhu" />
+
+          <input type="number" id="manualWatt" placeholder="Watt" />
+
+          <select id="manualGrupo">
+            <option value="OUTROS">Outros</option>
+            <option value="AC">AC</option>
+            <option value="LIGHTING">Lampu</option>
+            <option value="TUG">Tomada</option>
+          </select>
+
+          <button id="addManualBtn" class="btn-primary">➕ TAMBAH</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>📋 Lista Aparelhu Ativu</h3>
+        </div>
+
+        <div class="table-container">
+          <table id="equipTable">
+            <thead>
+              <tr>
+                <th>Grupo</th>
+                <th>Naran</th>
+                <th>1 Unit</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Ampere</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RESULT (SUDAH GRID RAPI) -->
+      <div class="results-card">
+        <h3>🎯 Rezultadu Final</h3>
+
+        <div class="results-grid">
+          <div class="result-item">
+            <label>Total Watt</label>
+            <span id="totalWatt">0 W</span>
+          </div>
+
+          <div class="result-item">
+            <label>Total kW</label>
+            <span id="totalKW">0.00 kW</span>
+          </div>
+
+          <div class="result-item">
+            <label>Total Ampere</label>
+            <span id="totalAmpere">0.00 A</span>
+          </div>
+
+          <div class="result-item highlight">
+            <label>MCB</label>
+            <span id="mcbMain">-- A</span>
+          </div>
+
+          <div class="result-item highlight">
+            <label>Kabel</label>
+            <span id="cableMain">-- mm²</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
